@@ -24,6 +24,30 @@
           "value": "判定在备择态群不变时，有限群平均是否保持整个渐近重叠函数。原作者以该等式作为推导群不变测量与无约束测量的最优误差指数一致的途径。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero eigenvalues contribute zero at every power, including power zero. A zero trace overlap has logarithm negative infinity. Positive copy counts start at one, and the existence result covers both endpoints of the closed interval.",
+        "correspondence": {
+          "conclusion": "At each real parameter where the asymptotic overlap is defined, its value must equal the unrestricted trace logarithm. Lemma Three dot One guarantees the limit on the closed interval from zero to two.",
+          "correspondence": "A choice of orthonormal basis identifies the Hilbert space with complex coordinate space. In that basis the Haar average is a uniform matrix sum and convergence to the single copy logarithm expresses the stated equality.",
+          "definitions": "Equations Two dot One and Two dot Fourteen give the tensor Haar average and the averaged states. Section Three gives the spectral powers, trace overlaps and normalized logarithmic limit.",
+          "hypotheses": "The representation is unitary on a finite dimensional complex Hilbert space. Both states are positive semidefinite of trace one, and the alternative is fixed by every unitary conjugation.",
+          "reviewer": "site-review-fMfEHjrqpGOzX0OnCfh1yLVjulbCijqxY5bzXvSE6Ls",
+          "scope": "This is the function equality stated on page twenty-seven. The error exponent and distance comparisons in that paragraph are presented as consequences. The differentiability question appears independently on page twenty-six.",
+          "source_statement": "The final paragraph of Section Seven on page twenty-seven asks whether the asymptotic overlap equals the unrestricted overlap for an arbitrary finite symmetry group and an invariant alternative hypothesis."
+        },
+        "dependencies": "The statement depends on finite dimensional spectral calculus and the normalized Haar expectation. The paper supplies the independent limit existence lemma. The frozen Lean file imports Mathlib and declares its own overlaps.",
+        "domains": "The target ranges over all finite group representations in finite complex dimension, both density matrices and real parameters. The comparison outside the closed interval from zero to two applies at parameters where the defining limit exists.",
+        "evidence": {
+          "audit_sha256": "a29b441231eaeb905d4e740811bc3c513177eadb1d9cb1978ac2d7959c124b5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e018706d853c83899bd8e35d932be21728165a31d53af3f1583dab5e5eb48aae"
+        },
+        "nonvacuity": "The one dimensional unit state with the trivial group satisfies every hypothesis. Lemma Three dot One provides the limit on the entire closed interval from zero to two, so the conclusion applies on that interval for every admissible pair.",
+        "preparer": "site-publication-0208086dcab439f018526da1dd475111ce58bde3",
+        "reviewer": "site-review-fMfEHjrqpGOzX0OnCfh1yLVjulbCijqxY5bzXvSE6Ls",
+        "source_sha256": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d",
+        "target_digest": "36cf98f2776007aef7b8f13fa6b361fce81011dc823454e66ec27f3fc87dac27"
+      },
       "source": {
         "authors": [
           "Fumio Hiai",
@@ -36,7 +60,7 @@
         "revision": "0208086dcab439f018526da1dd475111ce58bde3",
         "sha256": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36cf98f2776007aef7b8f13fa6b361fce81011dc823454e66ec27f3fc87dac27"
     }
   }
