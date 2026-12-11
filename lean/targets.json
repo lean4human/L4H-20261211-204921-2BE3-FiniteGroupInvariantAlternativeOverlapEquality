@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204921-2BE3-FiniteGroupInvariantAlternativeOverlapEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $s$, define the finite-copy logarithmic overlap, the unrestricted logarithmic overlap, and the asymptotic logarithmic overlap by\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\\qquad\n\\psi^\\circ(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_0^{\\,s}\\rho_1^{\\,1-s}\\right),\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\nThe last expression is defined wherever its extended real limit exists. For every group, representation, and pair of states satisfying the assumptions, does $\\psi(s)=\\psi^\\circ(s)$ hold for every $s$ in the domain of $\\psi$? Lemma Three dot One guarantees that this domain contains $[0,2]$ under these assumptions.",
+          "title": "Equality of overlap functions for a finite group and an invariant alternative",
+          "value": "Determines whether averaging over a finite symmetry group preserves the full asymptotic overlap when the alternative state is invariant. The authors proposed this equality as a route to agreement of the optimal error exponents with those of unrestricted measurements."
+        },
+        "zh": {
+          "statement": "对实参数 $s$，分别定义有限副本的对数重叠、无约束对数重叠及渐近对数重叠\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\\qquad\n\\psi^\\circ(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_0^{\\,s}\\rho_1^{\\,1-s}\\right),\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\n最后一个表达式定义在扩展实数极限存在之处。对满足假设的每个群、酉表示和态对，是否在 $\\psi$ 的整个定义域上都有 $\\psi(s)=\\psi^\\circ(s)$？在这些假设下，原文引理三点一保证该定义域包含 $[0,2]$。",
+          "title": "有限群与群不变备择态下的重叠函数等式",
+          "value": "判定在备择态群不变时，有限群平均是否保持整个渐近重叠函数。原作者以该等式作为推导群不变测量与无约束测量的最优误差指数一致的途径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai",
+          "Milán Mosonyi",
+          "Masahito Hayashi"
+        ],
+        "locator": "Final paragraph of Section Seven on page twenty-seven. The group average is defined in Section Two on pages three and four. The overlap functions and their limit are defined in Section Three on page five.",
+        "path": "README.md",
+        "prior_credit": "Fumio Hiai, Milán Mosonyi and Masahito Hayashi proposed the equality conjecture in the April 2009 version of their paper.",
+        "revision": "0208086dcab439f018526da1dd475111ce58bde3",
+        "sha256": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d"
+      },
+      "state": "preparing",
+      "target_digest": "36cf98f2776007aef7b8f13fa6b361fce81011dc823454e66ec27f3fc87dac27"
+    }
+  }
 }
