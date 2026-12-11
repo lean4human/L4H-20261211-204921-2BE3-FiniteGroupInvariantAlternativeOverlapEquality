@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite group and $u$ a unitary representation of $G$ on a finite-dimensional complex Hilbert space $H$. Let $\\rho_0$ and $\\rho_1$ be density matrices on $H$, meaning positive semidefinite matrices of trace one.",
+      "id": "group-representation-states",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ),\n    ρ₀.PosSemidef → Matrix.trace ρ₀ = 1 →\n    ρ₁.PosSemidef → Matrix.trace ρ₁ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alternative state $\\rho_1$ is invariant under $G$, so $u_g\\rho_1u_g^*=\\rho_1$ for every $g\\in G$.",
+      "id": "alternative-invariance",
+      "lean_fragment": "    (∀ g : G,\n      (u g : Matrix (Fin d) (Fin d) ℂ) * ρ₁ *\n        (u g : Matrix (Fin d) (Fin d) ℂ).conjTranspose = ρ₁) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\in\\{0,1\\}$ and every positive integer $n$, define the averaged density matrix on $H^{\\otimes n}$ by\n$$\n\\rho_{k,n}=\\frac{1}{|G|}\\sum_{g\\in G}u_g^{\\otimes n}\\rho_k^{\\otimes n}(u_g^{\\otimes n})^*.\n$$",
+      "id": "tensor-haar-average",
+      "lean_fragment": "    let tensorPower (A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n        Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n      fun x y => ∏ j, A (x j) (y j)\n    let twirlPower (A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n        Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n      (Fintype.card G : ℂ)⁻¹ • ∑ g : G,\n        tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n *\n          tensorPower A n *\n          (tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n).conjTranspose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define real powers by applying the power function to the eigenvalues, with $0^s=0$ for every $s\\in\\mathbb R$. In particular, $\\rho^0$ is the support projection.",
+      "id": "spectral-powers",
+      "lean_fragment": "    let spectralPower {ι : Type} [Fintype ι] [DecidableEq ι]\n        (A : Matrix ι ι ℂ) (s : ℝ) : Matrix ι ι ℂ :=\n      cfc (fun t : ℝ => if t = 0 then 0 else t ^ s) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $s$, define the finite-copy logarithmic overlap, the unrestricted logarithmic overlap, and the asymptotic logarithmic overlap by\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\\qquad\n\\psi^\\circ(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_0^{\\,s}\\rho_1^{\\,1-s}\\right),\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$",
+      "id": "trace-overlaps",
+      "lean_fragment": "    let traceOverlap {ι : Type} [Fintype ι] [DecidableEq ι]\n        (A B : Matrix ι ι ℂ) (s : ℝ) : ℝ :=\n      (Matrix.trace (spectralPower A s * spectralPower B (1 - s))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the extended real convention $\\log 0=-\\infty$.",
+      "id": "extended-logarithm",
+      "lean_fragment": "    let normalizedLog (n : ℕ) (t : ℝ) : EReal :=\n      if t = 0 then ⊥ else ((Real.log t / (n : ℝ) : ℝ) : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The last expression is defined wherever its extended real limit exists. For every group, representation, and pair of states satisfying the assumptions, does $\\psi(s)=\\psi^\\circ(s)$ hold for every $s$ in the domain of $\\psi$? Lemma Three dot One guarantees that this domain contains $[0,2]$ under these assumptions.",
+      "id": "defined-domain-equality",
+      "lean_fragment": "    ∀ s : ℝ,\n      let normalizedLogs : ℕ → EReal :=\n        fun n => normalizedLog (n + 1)\n          (traceOverlap (twirlPower ρ₀ (n + 1)) (twirlPower ρ₁ (n + 1)) s)\n      let unrestricted : EReal := normalizedLog 1 (traceOverlap ρ₀ ρ₁ s)\n      (s ∈ Set.Icc (0 : ℝ) 2 ∨ ∃ limit : EReal, Tendsto normalizedLogs atTop (𝓝 limit)) →\n        Tendsto normalizedLogs atTop (𝓝 unrestricted)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0208086dcab439f018526da1dd475111ce58bde3",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the group average, the spectral powers and the normalized logarithmic limit for arbitrary density matrices satisfying the invariance assumption. It expresses the conjecture as convergence to the unrestricted overlap value.",
+      "credit": "Fumio Hiai, Milán Mosonyi and Masahito Hayashi proposed this equality in the final paragraph of Section Seven of their 2009 paper Quantum hypothesis testing with group symmetry. The paper supplies the overlap definitions and the limit existence results used to state the conjecture.",
+      "motivation": "The conjecture asks whether restricting measurements to finite group symmetries preserves the asymptotic trace overlap when the alternative state is invariant. The authors connected this comparison to the optimal error exponents of restricted and unrestricted measurements.",
+      "statement": "For real $s$, define the finite-copy logarithmic overlap, the unrestricted logarithmic overlap, and the asymptotic logarithmic overlap by\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\\qquad\n\\psi^\\circ(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_0^{\\,s}\\rho_1^{\\,1-s}\\right),\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\nThe last expression is defined wherever its extended real limit exists. For every group, representation, and pair of states satisfying the assumptions, does $\\psi(s)=\\psi^\\circ(s)$ hold for every $s$ in the domain of $\\psi$? Lemma Three dot One guarantees that this domain contains $[0,2]$ under these assumptions.",
+      "title": "Equality of overlap functions for a finite group and an invariant alternative"
+    },
+    "zh": {
+      "contribution": "目标给出群平均、矩阵的谱幂与归一化对数极限，并覆盖满足不变性假设的任意密度矩阵对。收敛到无约束重叠值就是原猜想中的等式。",
+      "credit": "Fumio Hiai、Milán Mosonyi 和 Masahito Hayashi 在二〇〇九年论文《具有群对称性的量子假设检验》第七节末段提出该等式猜想。论文给出了重叠函数的定义和表述猜想所用的极限存在性结果。",
+      "motivation": "有限群对称性限制了可用测量。猜想询问备择态在群作用下不变时，受限测量是否保留无约束情形的渐近迹重叠。原作者把这个比较同两类测量的最优误差指数联系起来。",
+      "statement": "对实参数 $s$，分别定义有限副本的对数重叠、无约束对数重叠及渐近对数重叠\n$$\n\\psi_n(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_{0,n}^{\\,s}\\rho_{1,n}^{\\,1-s}\\right),\\qquad\n\\psi^\\circ(s)=\\log\\operatorname{Tr}\\!\\left(\\rho_0^{\\,s}\\rho_1^{\\,1-s}\\right),\\qquad\n\\psi(s)=\\lim_{n\\to\\infty}\\frac{\\psi_n(s)}{n}.\n$$\n最后一个表达式定义在扩展实数极限存在之处。对满足假设的每个群、酉表示和态对，是否在 $\\psi$ 的整个定义域上都有 $\\psi(s)=\\psi^\\circ(s)$？在这些假设下，原文引理三点一保证该定义域包含 $[0,2]$。",
+      "title": "有限群与群不变备择态下的重叠函数等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204921-2BE3-FiniteGroupInvariantAlternativeOverlapEquality",
+  "review_scope": {
+    "boundary_cases": "Zero eigenvalues contribute zero at every power, including power zero. A zero trace overlap has logarithm negative infinity. Positive copy counts start at one, and the existence result covers both endpoints of the closed interval.",
+    "correspondence": {
+      "conclusion": "At each real parameter where the asymptotic overlap is defined, its value must equal the unrestricted trace logarithm. Lemma Three dot One guarantees the limit on the closed interval from zero to two.",
+      "correspondence": "A choice of orthonormal basis identifies the Hilbert space with complex coordinate space. In that basis the Haar average is a uniform matrix sum and convergence to the single copy logarithm expresses the stated equality.",
+      "definitions": "Equations Two dot One and Two dot Fourteen give the tensor Haar average and the averaged states. Section Three gives the spectral powers, trace overlaps and normalized logarithmic limit.",
+      "hypotheses": "The representation is unitary on a finite dimensional complex Hilbert space. Both states are positive semidefinite of trace one, and the alternative is fixed by every unitary conjugation.",
+      "reviewer": "site-review-fMfEHjrqpGOzX0OnCfh1yLVjulbCijqxY5bzXvSE6Ls",
+      "scope": "This is the function equality stated on page twenty-seven. The error exponent and distance comparisons in that paragraph are presented as consequences. The differentiability question appears independently on page twenty-six.",
+      "source_statement": "The final paragraph of Section Seven on page twenty-seven asks whether the asymptotic overlap equals the unrestricted overlap for an arbitrary finite symmetry group and an invariant alternative hypothesis."
+    },
+    "dependencies": "The statement depends on finite dimensional spectral calculus and the normalized Haar expectation. The paper supplies the independent limit existence lemma. The frozen Lean file imports Mathlib and declares its own overlaps.",
+    "domains": "The target ranges over all finite group representations in finite complex dimension, both density matrices and real parameters. The comparison outside the closed interval from zero to two applies at parameters where the defining limit exists.",
+    "nonvacuity": "The one dimensional unit state with the trivial group satisfies every hypothesis. Lemma Three dot One provides the limit on the entire closed interval from zero to two, so the conclusion applies on that interval for every admissible pair.",
+    "preparer": "site-publication-0208086dcab439f018526da1dd475111ce58bde3",
+    "reviewer": "site-review-fMfEHjrqpGOzX0OnCfh1yLVjulbCijqxY5bzXvSE6Ls",
+    "source_sha256": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d",
+    "target_digest": "36cf98f2776007aef7b8f13fa6b361fce81011dc823454e66ec27f3fc87dac27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai",
+      "Milán Mosonyi",
+      "Masahito Hayashi"
+    ],
+    "locator": "Final paragraph of Section Seven on page twenty-seven. The group average is defined in Section Two on pages three and four. The overlap functions and their limit are defined in Section Three on page five.",
+    "path": "README.md",
+    "prior_credit": "Fumio Hiai, Milán Mosonyi and Masahito Hayashi proposed the equality conjecture in the April 2009 version of their paper.",
+    "revision": "0208086dcab439f018526da1dd475111ce58bde3",
+    "sha256": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d"
+  },
+  "source_digest": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d",
+  "sources": {
+    "README.md": {
+      "sha256": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Filter\nopen scoped BigOperators ComplexOrder MatrixOrder Topology\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (G : Type) [Group G] [Fintype G]\n    (u : G →* unitary (Matrix (Fin d) (Fin d) ℂ))\n    (ρ₀ ρ₁ : Matrix (Fin d) (Fin d) ℂ),\n    ρ₀.PosSemidef → Matrix.trace ρ₀ = 1 →\n    ρ₁.PosSemidef → Matrix.trace ρ₁ = 1 →\n    (∀ g : G,\n      (u g : Matrix (Fin d) (Fin d) ℂ) * ρ₁ *\n        (u g : Matrix (Fin d) (Fin d) ℂ).conjTranspose = ρ₁) →\n    let tensorPower (A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n        Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n      fun x y => ∏ j, A (x j) (y j)\n    let twirlPower (A : Matrix (Fin d) (Fin d) ℂ) (n : ℕ) :\n        Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n      (Fintype.card G : ℂ)⁻¹ • ∑ g : G,\n        tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n *\n          tensorPower A n *\n          (tensorPower (u g : Matrix (Fin d) (Fin d) ℂ) n).conjTranspose\n    let spectralPower {ι : Type} [Fintype ι] [DecidableEq ι]\n        (A : Matrix ι ι ℂ) (s : ℝ) : Matrix ι ι ℂ :=\n      cfc (fun t : ℝ => if t = 0 then 0 else t ^ s) A\n    let traceOverlap {ι : Type} [Fintype ι] [DecidableEq ι]\n        (A B : Matrix ι ι ℂ) (s : ℝ) : ℝ :=\n      (Matrix.trace (spectralPower A s * spectralPower B (1 - s))).re\n    let normalizedLog (n : ℕ) (t : ℝ) : EReal :=\n      if t = 0 then ⊥ else ((Real.log t / (n : ℝ) : ℝ) : EReal)\n    ∀ s : ℝ,\n      let normalizedLogs : ℕ → EReal :=\n        fun n => normalizedLog (n + 1)\n          (traceOverlap (twirlPower ρ₀ (n + 1)) (twirlPower ρ₁ (n + 1)) s)\n      let unrestricted : EReal := normalizedLog 1 (traceOverlap ρ₀ ρ₁ s)\n      (s ∈ Set.Icc (0 : ℝ) 2 ∨ ∃ limit : EReal, Tendsto normalizedLogs atTop (𝓝 limit)) →\n        Tendsto normalizedLogs atTop (𝓝 unrestricted)\n",
+    "state": "preparing",
+    "target_digest": "36cf98f2776007aef7b8f13fa6b361fce81011dc823454e66ec27f3fc87dac27"
+  },
+  "target_id": "proposition"
+}

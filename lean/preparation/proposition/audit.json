@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero cannot satisfy trace one. Singular positive semidefinite density matrices are permitted in positive dimension.",
+      "clause": "group-representation-states",
+      "conclusion": "The overlap comparison is required for every admissible choice of these objects and for its relevant real parameters.",
+      "definitions": "An orthonormal basis identifies the operators with complex matrices indexed by the finite coordinate set. The monoid homomorphism is the unitary group representation.",
+      "dependencies": "Section Two specifies the finite dimensional space, usual trace and representation. Section Three names the null and alternative density operators.",
+      "hypotheses": "Both ordered states are positive semidefinite and have trace one. Neither density matrix requires full rank.",
+      "nonvacuity": "The one dimensional trace one scalar matrix is a density matrix and the trivial group acts on it unitarily.",
+      "quantifiers": "The universal variables range over the dimension, finite group, unitary representation and each ordered pair of matrices.",
+      "scope_and_credit": "Hiai, Mosonyi and Hayashi specify the ambient state discrimination setting. The finite group assumption is the restriction in their final conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The alternative may have zero eigenvalues. Invariance of the matrix also implies invariance of its support projection by spectral calculus.",
+      "clause": "alternative-invariance",
+      "conclusion": "The equality is sought for the null and alternative in that order under the displayed fixed point property of the alternative.",
+      "definitions": "Unitary conjugation of the alternative is expressed by multiplication by the representation matrix and its conjugate transpose.",
+      "dependencies": "The commutant in Section Two and the invariant alternative in Section Five identify the paper's fixed point condition.",
+      "hypotheses": "The assumption requires invariance of the entire alternative density matrix. Invariance of only its support is insufficient for this premise.",
+      "nonvacuity": "On any space of positive dimension the trace normalized identity is an invariant alternative for every unitary representation.",
+      "quantifiers": "The fixed point equation must hold for every element of the given finite group.",
+      "scope_and_credit": "The final paragraph of Section Seven applies this condition only to the alternative. The earlier differentiability question has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group has an identity and therefore positive cardinality. The convergence sequence uses only positive copy counts.",
+      "clause": "tensor-haar-average",
+      "conclusion": "The averaged matrices are the arguments of the finite copy overlap. The unrestricted overlap uses the original matrices.",
+      "definitions": "The product of matrix entries over the copy coordinates is the tensor product in the word basis. Uniform conjugation averaging is the Haar conditional expectation for a finite group.",
+      "dependencies": "Equations Two dot One and Two dot Fourteen and the opening paragraph of Section Three give the density form of the average.",
+      "hypotheses": "The representation is unitary and each density matrix is positive semidefinite with trace one, which is preserved by tensor powers and averaging.",
+      "nonvacuity": "The trivial group gives a one term average equal to the original tensor power for either density matrix.",
+      "quantifiers": "The tensor average is defined independently for both hypotheses and each positive copy count, with a sum over every group element.",
+      "scope_and_credit": "The paper defines the general Haar expectation. Finite summation specializes that definition on the domain of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero each positive eigenvalue contributes one and a zero eigenvalue contributes zero, giving the support projection. Negative exponents keep that same zero branch.",
+      "clause": "spectral-powers",
+      "conclusion": "The chosen spectral calculus implements the same power convention for the unrestricted and the finite copy overlap.",
+      "definitions": "The scalar power is evaluated on the finite real spectrum of a Hermitian matrix, with the scalar zero branch forced to zero.",
+      "dependencies": "The opening definitions in Section Three give the zero eigenvalue convention. A real function is continuous on a finite spectrum, which suffices for evaluating the matrix functional calculus there.",
+      "hypotheses": "Positive semidefiniteness gives real nonnegative eigenvalues for the original states and their tensor averages.",
+      "nonvacuity": "The prescription agrees with ordinary real powers for the positive eigenvalue of the one dimensional unit state.",
+      "quantifiers": "The spectral power is used at any real parameter and at its complement for each input matrix.",
+      "scope_and_credit": "The paper uses a single spectral power convention for both overlaps and all real parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orthogonal supports yield trace zero, including at endpoint exponents, because the power convention preserves each support.",
+      "clause": "trace-overlaps",
+      "conclusion": "The resulting trace overlap is passed to the extended logarithm. The normalized finite copy limit is compared with the unrestricted value.",
+      "definitions": "The first matrix is raised to the parameter and the second to its complement. The real part of the trace leaves the trace unchanged because the factors are positive semidefinite.",
+      "dependencies": "Section Three defines the two traces before Equation Three dot One and identifies zero overlap with orthogonal support.",
+      "hypotheses": "The two averaged densities supply the finite copy factors and the two single copy densities supply the unrestricted factors.",
+      "nonvacuity": "For unit scalar densities the trace overlaps equal one before taking logarithms, supplying a finite test case.",
+      "quantifiers": "The finite copy logarithm applies to every positive copy count and real parameter. The unrestricted logarithm has only the real parameter.",
+      "scope_and_credit": "The two trace expressions are definitions in the source. The conjecture concerns the limit of the normalized finite copy logarithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the supports are orthogonal, alternative invariance keeps the null orbit orthogonal to the alternative support and averaging preserves zero overlap.",
+      "clause": "extended-logarithm",
+      "conclusion": "The quotient reproduces normalization by the copy count. For the unrestricted overlap the normalization count is one.",
+      "definitions": "At positive overlap the logarithm is real and its quotient by the copy count is embedded in extended reals. At overlap zero the value is negative infinity.",
+      "dependencies": "Section Three explains the negative infinity value at zero overlap. The normalized sequence in Equation Three dot One uses positive integers.",
+      "hypotheses": "For positive semidefinite powers the real part of the trace is nonnegative, so the zero branch and the positive branch suffice.",
+      "nonvacuity": "Orthogonal coordinate projections in dimension two under the trivial action realize the zero branch with valid densities.",
+      "quantifiers": "The same extended logarithm is used at every positive copy count and in the single copy unrestricted expression.",
+      "scope_and_credit": "The extended real convention preserves density matrices with singular or orthogonal support in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval branch includes zero, one and two. Starting the sequence at copy count one avoids division by zero without altering the asymptotic limit.",
+      "clause": "defined-domain-equality",
+      "conclusion": "The full sequence must tend to the unrestricted value. Uniqueness of limits identifies the asymptotic value with it wherever the defining limit exists.",
+      "definitions": "The sequence indexed from one is the normalized logarithm of the averaged overlap. The unrestricted value is the logarithm of the single copy overlap.",
+      "dependencies": "Equation Three dot One defines the limit wherever it exists. Lemma Three dot One covers the two closed subintervals sharing the endpoint one.",
+      "hypotheses": "On the closed interval from zero to two the paper guarantees existence. At other parameters the premise asks for convergence of the normalized sequence to an extended real limit.",
+      "nonvacuity": "Lemma Three dot One supplies a nonempty interval of defined parameters for every admissible pair. Its second part applies since the invariant alternative has invariant support.",
+      "quantifiers": "For each admissible representation and ordered density pair, the conclusion is pointwise for every real parameter in the domain of the asymptotic function.",
+      "scope_and_credit": "The conjecture in the final paragraph of Section Seven is function equality. That paragraph presents the exponent and distance equalities as consequences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e018706d853c83899bd8e35d932be21728165a31d53af3f1583dab5e5eb48aae",
+  "repository": "lean4human/L4H-20261211-204921-2BE3-FiniteGroupInvariantAlternativeOverlapEquality",
+  "reviewer_operation": "site-review-fMfEHjrqpGOzX0OnCfh1yLVjulbCijqxY5bzXvSE6Ls",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper's final conjecture in Section Seven is matched to the entire frozen mathematical statement. Section Two and Equation Two dot Fourteen fix the representation and averaged density matrices. Section Three fixes both trace logarithms, the zero conventions and the normalized limit. Lemma Three dot One guarantees convergence from zero through two for the invariant alternative. The preceding page's differentiability question is independently posed, and the error exponent and distance statements follow the conjecture as consequences in the source.",
+  "source_digest": "a8b030f23785c26834b05633dfd39ea5166754b3c1b0e8d417ddf03dc736557d",
+  "target_id": "proposition"
+}
